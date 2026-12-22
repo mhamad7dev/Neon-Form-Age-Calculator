@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090611">
+    <title>حاسبة العمر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="A.C.css">
+</head>
+<body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="grid-floor"></div>
+
+    <main class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="حاسبة العمر">
+                <span class="brand-mark"><i class="fa-solid fa-hourglass-start"></i></span>
+                <span>
+                    <strong>AGE<span>+</span></strong>
+                    <small>AGE CALCULATOR</small>
+                </span>
+            </a>
+            <div class="status-pill"><span></span> نظام الوقت نشط</div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow"><span>01</span> كشف العمر الدقيق</p>
+                <h1>كل ثانية من حياتك<br><em>لهذا المعنى.</em></h1>
+                <p class="intro">أدخل تاريخ ميلادك واكتشف عمرك بدقة، وكم تبقى حتى عيد ميلادك القادمة</p>
+            </div>
+
+            <div class="orb-wrap" aria-hidden="true">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="orb">
+                    <span class="orb-ring"></span>
+                    <i class="fa-solid fa-infinity"></i>
+                </div>
+                <span class="coordinate coordinate-a">24° H</span>
+                <span class="coordinate coordinate-b">365 DAYS</span>
+            </div>
+        </section>
+
+        <section class="calculator-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="step">01</span>
+                    <h2>تاريخ الميلاد</h2>
+                </div>
+                <span class="panel-code">BIRTH.DATA</span>
+            </div>
+
+            <form id="ageForm" onsubmit="calculateAge(event)">
+                <div class="date-fields">
+                    <div class="field">
+                        <label for="inputDay">اليوم</label>
+                        <div class="number-field">
+                            <button type="button" class="number-step step-up" onclick="adjustNumber('inputDay', 1, 1, 31)" aria-label="زيادة اليوم">
+                                <i class="fa-solid fa-chevron-up"></i>
+                            </button>
+                            <input type="number" id="inputDay" min="1" max="31" placeholder="15" required inputmode="numeric">
+                            <button type="button" class="number-step step-down" onclick="adjustNumber('inputDay', -1, 1, 31)" aria-label="تقليل اليوم">
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="inputMonth">الشهر</label>
+                        <select id="inputMonth" required>
+                            <option value="" disabled selected>اختر الشهر</option>
+                            <option value="1">يناير</option>
+                            <option value="2">فبراير</option>
+                            <option value="3">مارس</option>
+                            <option value="4">أبريل</option>
+                            <option value="5">مايو</option>
+                            <option value="6">يونيو</option>
+                            <option value="7">يوليو</option>
+                            <option value="8">أغسطس</option>
+                            <option value="9">سبتمبر</option>
+                            <option value="10">أكتوبر</option>
+                            <option value="11">نوفمبر</option>
+                            <option value="12">ديسمبر</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="inputYear">السنة</label>
+                        <div class="number-field">
+                            <button type="button" class="number-step step-up" onclick="adjustNumber('inputYear', 1, 1900, 2026)" aria-label="زيادة السنة">
+                                <i class="fa-solid fa-chevron-up"></i>
+                            </button>
+                            <input type="number" id="inputYear" min="1900" max="2026" placeholder="2000" required inputmode="numeric">
+                            <button type="button" class="number-step step-down" onclick="adjustNumber('inputYear', -1, 1900, 2026)" aria-label="تقليل السنة">
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="calculate-btn">
+                        كشف العمر
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <button type="button" class="reset-btn" onclick="resetForm()" aria-label="إعادة ضبط">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <div id="toast" class="toast" role="alert">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="toastMessage"></span>
+        </div>
+
+        <section id="resultsContainer" class="results hidden">
+            <div class="results-heading">
+                <p><span>02</span> تحليل البيانات</p>
+                <div class="live-tag"><b></b> تم احتساب النتيجة</div>
+            </div>
+
+            <div class="age-grid">
+                <article class="age-card cyan">
+                    <span class="card-index">YRS</span>
+                    <strong id="resYears">0</strong>
+                    <span>سنة</span>
+                </article>
+                <article class="age-card violet">
+                    <span class="card-index">MOS</span>
+                    <strong id="resMonths">0</strong>
+                    <span>شهر</span>
+                </article>
+                <article class="age-card pink">
+                    <span class="card-index">DYS</span>
+                    <strong id="resDays">0</strong>
+                    <span>يوم</span>
+                </article>
+            </div>
+
+            <div class="detail-grid">
+                <article class="detail-card">
+                    <div class="detail-icon"><i class="fa-solid fa-cake-candles"></i></div>
+                    <div>
+                        <p>عيد ميلادك القادم</p>
+                        <strong id="nextBirthdayText">--</strong>
+                        <small id="nextBirthdaySub">--</small>
+                    </div>
+                </article>
+                <article class="detail-card">
+                    <div class="detail-icon"><i class="fa-solid fa-sun"></i></div>
+                    <div>
+                        <p>ولدت في يوم</p>
+                        <strong id="dayOfWeekText">--</strong>
+                        <small id="zodiacSignText">البرج: --</small>
+                    </div>
+                </article>
+            </div>
+
+            <div class="metrics">
+                <div><i class="fa-solid fa-calendar"></i><span>الأشهر</span><strong id="totalMonths">0</strong></div>
+                <div><i class="fa-solid fa-layer-group"></i><span>الأسابيع</span><strong id="totalWeeks">0</strong></div>
+                <div><i class="fa-solid fa-clock"></i><span>الأيام</span><strong id="totalDays">0</strong></div>
+                <div><i class="fa-solid fa-bolt"></i><span>الساعات</span><strong id="totalHours">0</strong></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>AGE CALCULATOR || 2026</span>
+        <span>DESIGNED BY MOHAMED ADEL</span>
+    </footer>
+
+    <script src="A.C.js"></script>
+</body>
+</html>
