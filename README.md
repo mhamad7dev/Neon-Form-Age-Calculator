@@ -5,7 +5,7 @@ An interactive dark-mode web application for accurate age calculation and birth-
 تطبيق ويب تفاعلي لحساب العمر بدقة وتحليل بيانات الميلاد بواجهة مظلمة عصرية باللغة العربية (RTL).
 
 ## Live Demo | المعاينة المباشرة
-- **Website | الموقع:** `https://mhamad7dev.github.io/Neon-Form-Age-Calculator/`
+- **Website | الموقع:** `https://mhamad7dev.github.io/Neon-Form-Age-Calculator/` (GitHub Pages)
 
 ## Features | المميزات
 - **Birth Date Input | إدخال تاريخ الميلاد:** Select day, month, and year with a reset button and instant calculation via **كشف العمر**
