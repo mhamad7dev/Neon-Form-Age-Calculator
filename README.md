@@ -23,6 +23,7 @@ An interactive dark-mode web application for accurate age calculation and birth-
 ## Local Setup | طريقة التشغيل محلياً
 1. Clone the repository | استنساخ المستودع:
    ```bash
-   git clone [https://github.com/mhamad7dev/](https://github.com/mhamad7dev/)<repository-name>.git
+   git clone https://github.com/mhamad7dev/Neon-Form-Age-Calculator.git
+   
 Author | المطور
 ​Mhamad Adil (@mhamad7dev) 
